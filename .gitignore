@@ -1,0 +1,16 @@
+# Ambiente virtual do UV
+.venv/
+.uv/
+
+# Imagens geradas pela PoC (prints de tela)
+*.png
+*.jpg
+*.jpeg
+
+# Caches do Python
+__pycache__/
+*.pyc
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
