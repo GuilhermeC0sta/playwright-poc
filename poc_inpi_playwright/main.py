@@ -17,7 +17,9 @@ def executar_poc():
         # Como o INPI às vezes exige clicar em 'Continuar' ou 'Pesquisa' antes...
         # Vamos clicar no botão/link "Marcas"
         print("🔍 Clicando em 'Marcas'...")
-        page.locator("a:has-text('MARCA')").click()
+        #page.locator("area").first.click()
+        page.goto("https://busca.inpi.gov.br/pePI/jsp/marcas/Pesquisa_num_processo.jsp")
+        page.get_by_role("link", name="Marca").click()
 
         # O site do INPI usa uma estrutura de frames/tabelas antiga. 
         # Vamos esperar o campo de digitação do termo de pesquisa aparecer.
@@ -26,12 +28,12 @@ def executar_poc():
         
         # Aqui selecionamos o campo de texto pelo atributo 'name' comum no formulário do INPI
         # Nota: Se o site mudar, usamos o 'codegen' para capturar o seletor exato.
-        page.wait_for_selector("input[name='ExpressaoPesquisa']")
-        page.fill("input[name='ExpressaoPesquisa']", "Python")
+        page.locator("input[name=\"marca\"]").fill("Amazon")
+        page.locator("input[name=\"marca\"]").press("Enter")
 
         print("🚀 Clicando em Pesquisar...")
         # Clica no botão de pesquisar (geralmente um input de imagem ou submit)
-        page.click("input[name='submit']")
+        #page.get_by_role("button", name="pesquisar »").click()
 
         # Aguarda a página de resultados carregar (esperando 5 segundos para garantir)
         print("⏳ Aguardando os resultados...")
@@ -42,8 +44,8 @@ def executar_poc():
         print("📸 Print da tela salvo como 'resultado_inpi.png'!")
 
         # Fecha o navegador
+        context.close()
         browser.close()
 
 if __name__ == "__main__":
     executar_poc()
-
